@@ -1,0 +1,54 @@
+﻿Prototype Pattern Notes
+------------------------------
+
+1. General Information
+------------------------------
+* Create objects by copying a prototype rather than building them again.
+* Specify the kinds of objects to create using a prototypical instance, and create new objects by copying this prototype.
+
+2. Prototype structure
+------------------------------
+* Prototype Interface – Declares a cloning interface
+* ConcretePrototype Class – Implements Prototype Interface (cloning method)
+* Client Progam – Clones instead of creating
+
+3. Prototype vs Factory vs Builder
+------------------------------
+Factory     -->	    Which object to create
+Builder	    -->     How to build step by step
+Prototype	-->     Copy an existing object
+
+4. Prototype in C# ICloneable
+------------------------------
+* C# already provides ICloneable
+* It does not specify deep vs shallow clone
+
+namespace System
+{
+    //
+    // Resumen:
+    //     Supports cloning, which creates a new instance of a class with the same value
+    //     as an existing instance.
+    public interface ICloneable
+    {
+        //
+        // Resumen:
+        //     Creates a new object that is a copy of the current instance.
+        //
+        // Devuelve:
+        //     A new object that is a copy of this instance.
+        object Clone();
+    }
+}
+
+5. Shallow Copy vs Deep Copy (CRITICAL)
+------------------------------
+* This is the #1 source of bugs in Prototype.
+
+5.1 Shallow Copy
+* Copies references
+* Nested objects are shared
+
+5.2Deep Copy
+* Copies everything recursively
+* No shared references
